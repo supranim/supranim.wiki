@@ -6,16 +6,16 @@ Registering your application routes is simple. Supranim uses a declarative synta
 ## Registering Routes
 ```nim
 routes:
-  get "/":
+  get "/"
     # GET route links to a `getHomepage` controller handler
 
-  get "/contact":
+  get "/contact"
     # GET route links to `getContactPage`
   
-  post "/contact":
+  post "/contact"
     # POST route links to `postContactForm`
 
-  get "/posts/{url:slug}:
+  get "/posts/{url:slug}
     # GET route links to `getPostsUrl`
 
 ```
@@ -27,7 +27,6 @@ Supranim automatically links each route to a corresponding controller based on t
 
 ### Middleware
 Protect your routes by applying middleware using pragmas. For example, to protect a dashboard route with authentication middleware, you can do the following:
-
 ```nim
 routes:
   get "/dashboard" {.middleware: [authenticate].}
