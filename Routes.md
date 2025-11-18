@@ -3,7 +3,7 @@ Registering your application routes is simple. Supranim uses a declarative synta
 > [!NOTE]  
 > The `routes.nim` file is automatically imported into your application during initialization. There is no need to manually import it. Also, there is no need to import controller modules; Supranim handles this for you.
 
-### Registering Routes
+## Registering Routes
 ```nim
 routes:
   get "/":
@@ -24,4 +24,18 @@ Supranim automatically links each route to a corresponding controller based on t
 
 
 ## Protected Routes
-...
+
+### Middleware
+Protect your routes by applying middleware using pragmas. For example, to protect a dashboard route with authentication middleware, you can do the following:
+```
+routes:
+  get "/dashboard" {.middleware: [authenticate].}
+    # GET route links to `getDashboard` with authentication middleware
+```
+
+### Afterware
+You can also apply afterware to routes using pragmas. Afterware runs after the main controller handler has executed. For example, to log access to a route, you can do the following:
+_TODO_
+
+> [!NOTE]
+> Supranim can automatically apply middleware to routes using pragmas. In the example above, the `authenticate` middleware is located in the `src/middleware/` directory of your project. For more details on middleware, see the [Middleware Documentation](https://github.com/supranim/supranim/wiki/Middlewares).
