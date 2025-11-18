@@ -27,7 +27,8 @@ Supranim automatically links each route to a corresponding controller based on t
 
 ### Middleware
 Protect your routes by applying middleware using pragmas. For example, to protect a dashboard route with authentication middleware, you can do the following:
-```
+
+```nim
 routes:
   get "/dashboard" {.middleware: [authenticate].}
     # GET route links to `getDashboard` with authentication middleware
